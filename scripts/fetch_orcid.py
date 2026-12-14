@@ -283,8 +283,8 @@ def create_markdown(work, put_code):
     crossref = fetch_crossref(doi)
 
     publication_date = (
-        date_from_orcid(work.get("publication-date"))
-        or crossref_date(crossref)
+        crossref_date(crossref)
+        or date_from_orcid(work.get("publication-date"))
         or "2000-01-01"
     )
 
