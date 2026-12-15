@@ -2,8 +2,8 @@
 title: "Healthcare providers perceptions regarding the presence of Birth Companion during childbirth at a tertiary care hospital in India"
 collection: publications
 put_code: "234181240"
-permalink: /publication/2023-01-01-healthcare-providers-perceptions-regarding-the-presence-of-birth-companion-durin
-date: 2023-01-01
+permalink: /publication/2023-03-10-healthcare-providers-perceptions-regarding-the-presence-of-birth-companion-durin
+date: 2023-03-10
 venue: "BMC Pregnancy and Childbirth"
 publisher: "Springer Science and Business Media LLC"
 doi: "10.1186/s12884-022-05327-1"

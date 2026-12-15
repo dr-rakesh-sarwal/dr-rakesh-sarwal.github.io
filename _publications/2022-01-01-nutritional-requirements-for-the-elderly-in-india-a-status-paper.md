@@ -2,8 +2,8 @@
 title: "Nutritional requirements for the elderly in India: A status paper"
 collection: publications
 put_code: "234181262"
-permalink: /publication/2022-01-01-nutritional-requirements-for-the-elderly-in-india-a-status-paper
-date: 2022-01-01
+permalink: /publication/2022-09-01-nutritional-requirements-for-the-elderly-in-india-a-status-paper
+date: 2022-09-01
 venue: "Indian Journal of Medical Research"
 publisher: "Scientific Scholar"
 doi: "10.4103/ijmr.ijmr_2784_21"

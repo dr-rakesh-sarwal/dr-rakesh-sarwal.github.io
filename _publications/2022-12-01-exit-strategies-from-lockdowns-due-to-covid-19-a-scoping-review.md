@@ -2,8 +2,8 @@
 title: "Exit strategies from lockdowns due to COVID-19: a scoping review"
 collection: publications
 put_code: "112698311"
-permalink: /publication/2022-12-01-exit-strategies-from-lockdowns-due-to-covid-19-a-scoping-review
-date: 2022-12-01
+permalink: /publication/2022-03-12-exit-strategies-from-lockdowns-due-to-covid-19-a-scoping-review
+date: 2022-03-12
 venue: "BMC Public Health"
 publisher: "Springer Science and Business Media LLC"
 doi: "10.1186/s12889-022-12845-2"

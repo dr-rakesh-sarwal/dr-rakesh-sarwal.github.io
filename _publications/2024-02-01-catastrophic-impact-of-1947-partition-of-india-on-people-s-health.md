@@ -2,8 +2,8 @@
 title: "Catastrophic impact of 1947 partition of India on people's health"
 collection: publications
 put_code: "234181254"
-permalink: /publication/2024-01-01-catastrophic-impact-of-1947-partition-of-india-on-people-s-health
-date: 2024-01-01
+permalink: /publication/2024-02-01-catastrophic-impact-of-1947-partition-of-india-on-people-s-health
+date: 2024-02-01
 venue: "Journal of Family Medicine and Primary Care"
 publisher: "Ovid Technologies (Wolters Kluwer Health)"
 doi: "10.4103/jfmpc.jfmpc_985_23"

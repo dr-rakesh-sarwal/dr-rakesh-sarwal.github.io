@@ -2,8 +2,8 @@
 title: "AYUSH Research Portal: Matching Traditional Indian Knowledge with Modern Needs"
 collection: publications
 put_code: "107342807"
-permalink: /publication/2021-04-08-ayush-research-portal-matching-traditional-indian-knowledge-with-modern-needs
-date: 2021-04-08
+permalink: /publication/2021-09-25-ayush-research-portal-matching-traditional-indian-knowledge-with-modern-needs
+date: 2021-09-25
 venue: "Current Science"
 publisher: "Current Science Association"
 doi: "10.18520/cs/v121/i6/747-751"

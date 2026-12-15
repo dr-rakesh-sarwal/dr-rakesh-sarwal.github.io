@@ -2,8 +2,8 @@
 title: "Can AYUSH Systems help turn the tide in India’s COVID-fight?"
 collection: publications
 put_code: "107343464"
-permalink: /publication/2021-05-03-can-ayush-systems-help-turn-the-tide-in-india-s-covid-fight
-date: 2021-05-03
+permalink: /publication/2021-07-20-can-ayush-systems-help-turn-the-tide-in-india-s-covid-fight
+date: 2021-07-20
 venue: "ET Government"
 publisher: "Center for Open Science"
 doi: "10.31219/osf.io/erhjt"

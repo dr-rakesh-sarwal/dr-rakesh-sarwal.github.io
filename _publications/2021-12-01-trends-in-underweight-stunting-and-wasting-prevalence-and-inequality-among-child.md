@@ -2,8 +2,8 @@
 title: "Trends in underweight, stunting, and wasting prevalence and inequality among children under three in Indian states, 1993–2016"
 collection: publications
 put_code: "107116788"
-permalink: /publication/2021-12-01-trends-in-underweight-stunting-and-wasting-prevalence-and-inequality-among-child
-date: 2021-12-01
+permalink: /publication/2021-07-08-trends-in-underweight-stunting-and-wasting-prevalence-and-inequality-among-child
+date: 2021-07-08
 venue: "Scientific Reports"
 publisher: "Springer Science and Business Media LLC"
 doi: "10.1038/s41598-021-93493-1"

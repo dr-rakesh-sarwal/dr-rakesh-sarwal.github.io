@@ -2,8 +2,8 @@
 title: "Effect of pranayama on perceived stress, well-being and quality of life of frontline healthcare professionals on COVID-19 duty: A quasi-randomised clinical trial"
 collection: publications
 put_code: "234181256"
-permalink: /publication/2024-01-01-effect-of-pranayama-on-perceived-stress-well-being-and-quality-of-life-of-frontl
-date: 2024-01-01
+permalink: /publication/2024-05-29-effect-of-pranayama-on-perceived-stress-well-being-and-quality-of-life-of-frontl
+date: 2024-05-29
 venue: "International Journal of Psychology"
 publisher: "Wiley"
 doi: "10.1002/ijop.13131"

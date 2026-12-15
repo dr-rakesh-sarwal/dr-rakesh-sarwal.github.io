@@ -2,8 +2,8 @@
 title: "COVID-19 vaccination in pregnancy: Need for global pharmaco-vigilance"
 collection: publications
 put_code: "234181248"
-permalink: /publication/2023-01-01-covid-19-vaccination-in-pregnancy-need-for-global-pharmaco-vigilance
-date: 2023-01-01
+permalink: /publication/2023-01-27-covid-19-vaccination-in-pregnancy-need-for-global-pharmaco-vigilance
+date: 2023-01-27
 venue: "International Journal of Gynecology & Obstetrics"
 publisher: "Wiley"
 doi: "10.1002/ijgo.14646"

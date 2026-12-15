@@ -2,8 +2,8 @@
 title: "Dietary diversity as a sustainable approach towards micronutrient deficiencies in India."
 collection: publications
 put_code: "125651638"
-permalink: /publication/2022-01-01-dietary-diversity-as-a-sustainable-approach-towards-micronutrient-deficiencies-i
-date: 2022-01-01
+permalink: /publication/2022-07-01-dietary-diversity-as-a-sustainable-approach-towards-micronutrient-deficiencies-i
+date: 2022-07-01
 venue: "The Indian journal of medical research"
 publisher: "Scientific Scholar"
 doi: "10.4103/ijmr.ijmr_3314_21"

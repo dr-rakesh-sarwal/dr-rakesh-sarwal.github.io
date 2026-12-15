@@ -2,8 +2,8 @@
 title: "Prioritizing pregnant women for COVID‐19 vaccination"
 collection: publications
 put_code: "107343882"
-permalink: /publication/2021-10-01-prioritizing-pregnant-women-for-covid-19-vaccination
-date: 2021-10-01
+permalink: /publication/2021-07-18-prioritizing-pregnant-women-for-covid-19-vaccination
+date: 2021-07-18
 venue: "International Journal of Gynecology & Obstetrics"
 publisher: "Wiley"
 doi: "10.1002/ijgo.13816"

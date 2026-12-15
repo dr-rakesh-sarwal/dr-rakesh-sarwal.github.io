@@ -2,8 +2,8 @@
 title: "Vaccination of pregnant women against COVID‐19 in India and Indonesia: Moving beyond the opt‐in to the opt‐out option"
 collection: publications
 put_code: "107116801"
-permalink: /publication/2021-12-01-vaccination-of-pregnant-women-against-covid-19-in-india-and-indonesia-moving-bey
-date: 2021-12-01
+permalink: /publication/2021-09-24-vaccination-of-pregnant-women-against-covid-19-in-india-and-indonesia-moving-bey
+date: 2021-09-24
 venue: "International Journal of Gynecology & Obstetrics"
 publisher: "Wiley"
 doi: "10.1002/ijgo.13930"
