@@ -2,13 +2,13 @@
 title: "Healthcare providers perceptions regarding the presence of Birth Companion during childbirth at a tertiary care hospital in India"
 collection: publications
 put_code: "234181240"
-permalink: /publication/2023-01-01-healthcare-providers-perceptions-regarding-the-presence-of-birth-companion-durin
-date: 2023-01-01
+permalink: /publication/2023-03-10-healthcare-providers-perceptions-regarding-the-presence-of-birth-companion-durin
+date: 2023-03-10
 venue: "BMC Pregnancy and Childbirth"
-publisher: "BMC Pregnancy and Childbirth"
+publisher: "Springer Science and Business Media LLC"
 doi: "10.1186/s12884-022-05327-1"
 paperurl: "https://doi.org/10.1186/s12884-022-05327-1"
-excerpt: ""
+excerpt: "Abstract Background Despite an increase in institutional births and a fall in maternal mortality, the satisfaction of women with their birthing experience in public health institutions is low. Birth Companion (BC) is an important part of the Labour Room Quality Improvement Initiative introduced by the Government of India in 2017. Despite mandates, its implementation has been unsatisfactory. Little is known about the perception of healthcare providers about BC. Methods We conducted a facility-bas"
 citation: "Sarwal, Tanvi, Sarwal, Yamini, Tyagi, Shakun, Sarwal, Rakesh (2023). Healthcare providers perceptions regarding the presence of Birth Companion during childbirth at a tertiary care hospital in India. BMC Pregnancy and Childbirth. https://doi.org/10.1186/s12884-022-05327-1"
 authors:
   - "Sarwal, Tanvi"
