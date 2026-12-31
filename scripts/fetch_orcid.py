@@ -1,6 +1,8 @@
 import json
 import os
 import re
+from bisect import insort
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from urllib.parse import quote
 
@@ -15,6 +17,7 @@ HEADERS = {
     "Accept": "application/json",
     "User-Agent": "academic.lifequality.org.in/1.0 (mailto:equal.society@gmail.com)",
 }
+MAX_WORKERS = 8
 
 
 def fetch_json(url, params=None):
@@ -230,20 +233,12 @@ def read_publication_metadata(filepath):
     }
 
 
-def existing_file_for_work(doi, put_code, title):
-    """
-    Return a file already representing this DOI, put-code, or DOI-less title.
+def load_publication_index():
+    """Load publication metadata once instead of rereading files per work."""
+    index = []
 
-    A title match is only used when either the incoming record or existing file
-    has no DOI, so publications with different DOIs are not merged by title.
-    """
     if not os.path.isdir(OUTPUT_DIR):
-        return None
-
-    wanted_doi = normalize_doi(doi)
-    wanted_put_code = str(put_code).strip() if put_code is not None else ""
-    wanted_title = normalize_title(title)
-    title_match_without_doi = None
+        return index
 
     for filename in sorted(os.listdir(OUTPUT_DIR)):
         if not filename.lower().endswith(".md"):
@@ -253,40 +248,82 @@ def existing_file_for_work(doi, put_code, title):
 
         try:
             metadata = read_publication_metadata(filepath)
-            file_doi = normalize_doi(metadata.get("doi"))
-            file_put_code = metadata.get("put_code", "").strip()
-            file_title = normalize_title(metadata.get("title"))
-
-            if wanted_doi and file_doi == wanted_doi:
-                return filepath
-
-            if wanted_put_code and file_put_code == wanted_put_code:
-                return filepath
-
-            if (
-                wanted_title
-                and file_title == wanted_title
-                and (not wanted_doi or not file_doi)
-                and title_match_without_doi is None
-            ):
-                title_match_without_doi = filepath
-
+            index.append(
+                (
+                    filename,
+                    filepath,
+                    normalize_doi(metadata.get("doi")),
+                    metadata.get("put_code", "").strip(),
+                    normalize_title(metadata.get("title")),
+                )
+            )
         except (OSError, UnicodeDecodeError) as error:
             print(f"Could not inspect {filepath}: {error}")
+
+    return index
+
+
+def existing_file_for_work(index, doi, put_code, title):
+    """
+    Return a file already representing this DOI, put-code, or DOI-less title.
+
+    A title match is only used when either the incoming record or existing file
+    has no DOI, so publications with different DOIs are not merged by title.
+    """
+    wanted_doi = normalize_doi(doi)
+    wanted_put_code = str(put_code).strip() if put_code is not None else ""
+    wanted_title = normalize_title(title)
+    title_match_without_doi = None
+
+    for _, filepath, file_doi, file_put_code, file_title in index:
+        if wanted_doi and file_doi == wanted_doi:
+            return filepath
+
+        if wanted_put_code and file_put_code == wanted_put_code:
+            return filepath
+
+        if (
+            wanted_title
+            and file_title == wanted_title
+            and (not wanted_doi or not file_doi)
+            and title_match_without_doi is None
+        ):
+            title_match_without_doi = filepath
 
     return title_match_without_doi
 
 
-def create_markdown(work, put_code):
+def update_publication_index(index, filepath, work, put_code):
+    index[:] = [entry for entry in index if entry[1] != filepath]
+    insort(
+        index,
+        (
+            os.path.basename(filepath),
+            filepath,
+            get_doi(work),
+            str(put_code).strip(),
+            normalize_title(get_title(work)),
+        ),
+    )
+
+
+def create_markdown(work, put_code, crossref, filepath=None):
     title = get_title(work)
     doi = get_doi(work)
-    crossref = fetch_crossref(doi)
 
     publication_date = (
         crossref_date(crossref)
         or date_from_orcid(work.get("publication-date"))
         or "2000-01-01"
     )
+
+    if not filepath:
+        filename = f"{publication_date}-{slugify(title)}.md"
+        filepath = os.path.join(OUTPUT_DIR, filename)
+
+        if os.path.exists(filepath):
+            filename = f"{publication_date}-{slugify(title)}-{put_code}.md"
+            filepath = os.path.join(OUTPUT_DIR, filename)
 
     venue = clean_text((work.get("journal-title") or {}).get("value"))
 
@@ -316,16 +353,6 @@ def create_markdown(work, put_code):
         citation += f" https://doi.org/{doi}"
 
     paper_url = f"https://doi.org/{doi}" if doi else ""
-
-    filepath = existing_file_for_work(doi, put_code, title)
-
-    if not filepath:
-        filename = f"{publication_date}-{slugify(title)}.md"
-        filepath = os.path.join(OUTPUT_DIR, filename)
-
-        if os.path.exists(filepath):
-            filename = f"{publication_date}-{slugify(title)}-{put_code}.md"
-            filepath = os.path.join(OUTPUT_DIR, filename)
 
     # Keep existing hand-edited body text while refreshing ORCID metadata.
     body = description
@@ -401,53 +428,96 @@ def main():
     summaries = list(iter_work_summaries(data))
     print(f"Found {len(summaries)} unique ORCID works")
 
+    publication_index = load_publication_index()
     seen_dois = set()
     seen_titles_without_doi = set()
     created = updated = skipped = 0
+    unique_works = []
 
-    for summary in summaries:
-        put_code = summary["put-code"]
-
-        try:
-            work = fetch_json(
-                f"{ORCID_API}/{ORCID_ID}/work/{put_code}"
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = [
+            executor.submit(
+                fetch_json,
+                f"{ORCID_API}/{ORCID_ID}/work/{summary['put-code']}",
             )
-            external_ids = work.get("external-ids") or {}
+            for summary in summaries
+        ]
 
-            if external_ids.get("external-id") is None:
-                print(
-                    "ORCID work has no external identifiers: "
-                    f"put-code {put_code}; title: {get_title(work)}"
-                )
+        for summary, future in zip(summaries, futures):
+            put_code = summary["put-code"]
+            try:
+                work = future.result()
+            except (
+                requests.RequestException,
+                ValueError,
+                KeyError,
+            ) as error:
+                skipped += 1
+                print(f"Skipped ORCID put-code {put_code}: {error}")
+                continue
 
-            doi = get_doi(work)
-            title = get_title(work)
-            title_key = normalize_title(title)
+            try:
+                external_ids = work.get("external-ids") or {}
 
-            if doi:
-                if doi in seen_dois:
+                if external_ids.get("external-id") is None:
                     print(
-                        f"Skipping duplicate ORCID work for DOI {doi} "
-                        f"(put-code {put_code})"
+                        "ORCID work has no external identifiers: "
+                        f"put-code {put_code}; title: {get_title(work)}"
                     )
-                    continue
 
-                seen_dois.add(doi)
+                doi = get_doi(work)
+                title = get_title(work)
+                title_key = normalize_title(title)
 
-            elif title_key:
-                if title_key in seen_titles_without_doi:
-                    print(
-                        f"Skipping duplicate ORCID work without DOI: "
-                        f"{title} (put-code {put_code})"
-                    )
-                    continue
+                if doi:
+                    if doi in seen_dois:
+                        print(
+                            f"Skipping duplicate ORCID work for DOI {doi} "
+                            f"(put-code {put_code})"
+                        )
+                        continue
 
-                seen_titles_without_doi.add(title_key)
+                    seen_dois.add(doi)
 
-            existing_path = existing_file_for_work(doi, put_code, title)
+                elif title_key:
+                    if title_key in seen_titles_without_doi:
+                        print(
+                            "Skipping duplicate ORCID work without DOI: "
+                            f"{title} (put-code {put_code})"
+                        )
+                        continue
+
+                    seen_titles_without_doi.add(title_key)
+
+                unique_works.append((work, put_code, doi, title))
+            except (
+                requests.RequestException,
+                ValueError,
+                KeyError,
+            ) as error:
+                skipped += 1
+                print(f"Skipped ORCID put-code {put_code}: {error}")
+
+    dois = list(dict.fromkeys(doi for _, _, doi, _ in unique_works if doi))
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        crossref_by_doi = dict(zip(dois, executor.map(fetch_crossref, dois)))
+
+    for work, put_code, doi, title in unique_works:
+        try:
+            existing_path = existing_file_for_work(
+                publication_index, doi, put_code, title
+            )
             existed = existing_path is not None
 
-            output_path = create_markdown(work, put_code)
+            output_path = create_markdown(
+                work,
+                put_code,
+                crossref_by_doi.get(doi, {}),
+                existing_path,
+            )
+            update_publication_index(
+                publication_index, output_path, work, put_code
+            )
 
             print(
                 f"{'Updated' if existed else 'Created'}: "
@@ -459,11 +529,7 @@ def main():
             else:
                 created += 1
 
-        except (
-            requests.RequestException,
-            ValueError,
-            KeyError,
-        ) as error:
+        except (ValueError, KeyError) as error:
             skipped += 1
             print(f"Skipped ORCID put-code {put_code}: {error}")
 
